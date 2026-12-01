@@ -34,6 +34,55 @@ if (isset($_POST['Valider'])) {
 
 
 
+<<<<<<< HEAD
+=======
+/*
+ * cree un truc pour convertir les points 
+ */
+
+
+/*
+ * systeme de point et conversion des points
+ */
+
+if (!isset($_SESSION['jeu1'])) {
+    $_SESSION['jeu1'] = 0 ;
+}
+if (!isset($_SESSION['jeu2'])) {
+    $_SESSION['jeu2'] = 0 ;
+}
+
+if (
+    ($_SESSION['joueur1'] === 5 && $_SESSION['joueur2'] === 3) ||
+    ($_SESSION['joueur1'] === 4 && $_SESSION['joueur2'] <= 2)
+) {
+    $_SESSION['joueur1'] = 0;
+    $_SESSION['joueur2'] = 0;
+    $_SESSION['jeu1']++;
+}
+
+if (
+    ($_SESSION['joueur2'] === 5 && $_SESSION['joueur1'] === 3) ||
+    ($_SESSION['joueur2'] === 4 && $_SESSION['joueur1'] <= 2)
+) {
+    $_SESSION['joueur1'] = 0;
+    $_SESSION['joueur2'] = 0;
+    $_SESSION['jeu2']++;
+}
+
+if (($_SESSION['joueur2'] === 4 && $_SESSION['joueur1'] === 4) )   {
+    $_SESSION['joueur1'] = 0;
+    $_SESSION['joueur2'] = 0;
+}
+
+
+
+$pointsMap = [0 => 0, 1 => 15, 2 => 30, 3 => 40, 4 => "40A"];
+
+$_SESSION['score1'] = $pointsMap[$_SESSION['joueur1']];
+$_SESSION['score2'] = $pointsMap[$_SESSION['joueur2']];
+
+>>>>>>> 1736180 (Mise à jour de c_Accueil.php)
 
 include_once"$racine/vue/entete.html.php";
 include_once"$racine/vue/vueAccueil.php";
