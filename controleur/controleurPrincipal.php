@@ -15,9 +15,12 @@ include_once"getRacine.php";
 if (isset($_GET['action']) && $_GET['action'] == 'stat') {
     $fichier = "c_Stat.php";
 } else {
-    $fichier = "c_Accueil.php";
+    if (isset($_GET['action']) && $_GET['action'] == 'match') {
+        $fichier = "c_Match.php";
+    } else {
+        $fichier = "c_Accueil.php";
+    }
 }
-
 
 include_once"$racine/controleur/$fichier";
 ?>
