@@ -13,4 +13,4 @@ include_once"getRacine.php";
 include_once"$racine/controleur/controleurPrincipal.php";
 
 ?>
-     
+

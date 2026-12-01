@@ -17,6 +17,7 @@ if ($_SERVER["SCRIPT_FILENAME"] == __FILE__) {
  */
 session_start();
 
+<<<<<<< HEAD
 if (isset($_POST['Valider'])) {
     if (isset($_POST['joueur1name']) && isset($_POST['joueur1name'])) {
         if ($_POST['joueur1name'] === "" && $_POST['joueur2name'] === "") {
@@ -87,5 +88,10 @@ $_SESSION['score2'] = $pointsMap[$_SESSION['joueur2']];
 include_once"$racine/vue/entete.html.php";
 include_once"$racine/vue/vueAccueil.php";
 include_once"$racine/vue/pied.html.php";
+=======
+
+
+
+>>>>>>> 98b69ff (modif kalvin )
 ?>
 

@@ -14,7 +14,11 @@ if ( $_SERVER["SCRIPT_FILENAME"] == __FILE__ ){
 /*
  creation de bouton pour ajouter des points 
  */
+<<<<<<< HEAD
 session_start();
+=======
+
+>>>>>>> 98b69ff (modif kalvin )
 
 $fin_du_jeu = False ;
 
@@ -64,7 +68,11 @@ if(isset($_POST['stat'])){
 
 
 /*
+<<<<<<< HEAD
  * ont va essaye de cree un truc pour que qlq gagne un set ou jeu jsp le truc en 2 et c pas gagne lv 
+=======
+ * systeme de point et conversion des points
+>>>>>>> 98b69ff (modif kalvin )
  */
 
 if (!isset($_SESSION['jeu1'])) {
@@ -106,7 +114,13 @@ $_SESSION['score2'] = $pointsMap[$_SESSION['joueur2']];
 
 
 include_once"$racine/vue/entete.html.php";
+<<<<<<< HEAD
 include_once"$racine/vue/vueMatch.php";
 include_once"$racine/vue/pied.html.php";
+=======
+include_once"$racine/vue/vueAccueil.php";
+include_once"$racine/vue/pied.html.php";
+
+>>>>>>> 98b69ff (modif kalvin )
 ?>
 

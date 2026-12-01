@@ -13,11 +13,27 @@ if ( $_SERVER["SCRIPT_FILENAME"] == __FILE__ ){
 
 echo "<h1>Enregistrement des joueurs</h1> ";
 ?>
+<<<<<<< HEAD
 <span id="alerte">
     <?php if (isset($msg)){
             echo $msg;
     }?>
 </span>
+=======
+
+<?php 
+      
+        
+?>
+
+
+
+<!-- faut faire les bouttons des deux joueurs -->
+<p>Score joueur1 : <?= $_SESSION['score1'] ?? 0 ?><br><?= $_SESSION['jeu1'] ?? 0 ?></p>
+<br><br><br>
+<p>Score joueur2 : <?= $_SESSION['score2'] ?? 0 ?><br><?= $_SESSION['jeu2'] ?? 0 ?></p>
+
+>>>>>>> 98b69ff (modif kalvin )
 <form action="./?action=enregistrer" method="POST">
     </br></br>
     <label>joueur 1 :</label> <input type="text" name="joueur1name" id="joueur1name" value="" size="30"/></br></br>
