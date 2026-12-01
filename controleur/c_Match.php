@@ -53,7 +53,7 @@ if(isset($_POST['demarrer'])){
 }
 
 if(isset($_POST['stat'])){
-    header("Location: index.php?action=match");
+    header("Location: index.php?action=stat");
     exit();
 }
 

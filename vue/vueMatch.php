@@ -24,7 +24,7 @@ if ( $_SERVER["SCRIPT_FILENAME"] == __FILE__ ){
 <br><br><br>
 <p>Score <?= $_SESSION['joueur2name'] ?? 0 ?> : <?= $_SESSION['score2'] ?? 0 ?><br><?= $_SESSION['jeu2'] ?? 0 ?></p>
 
-<form action="./?action=enregistrer" method="POST">
+<form action="./?action=match" method="POST">
         </br></br> 
        <!-- joueur numero 1 --> 
         <button type="submit" name="ajouter1" value="1"> ajouter le point</button>

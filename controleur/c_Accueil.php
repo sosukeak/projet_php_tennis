@@ -1,4 +1,5 @@
 <?php
+
 /*
  * Description de c_Accueil.php
  *
@@ -7,20 +8,28 @@
  * Derniere MAJ 01/09/2024
  * partie controleur de la page d'accueil
  */
-if ( $_SERVER["SCRIPT_FILENAME"] == __FILE__ ){
-    $racine="..";
+if ($_SERVER["SCRIPT_FILENAME"] == __FILE__) {
+    $racine = "..";
 }
 
 /*
- creation de bouton pour ajouter des points 
+  creation de bouton pour ajouter des points
  */
 session_start();
 
-
 if (isset($_POST['Valider'])) {
-    $_SESSION['joueur1name'] = $_POST['joueur1name'];
-    $_SESSION['joueur2name'] = $_POST['joueur2name'];
-    $msg = "Joueurs enregistrés";
+    if (isset($_POST['joueur1name']) && isset($_POST['joueur1name'])) {
+        if ($_POST['joueur1name'] === "" && $_POST['joueur2name'] === "") {
+            $_SESSION['joueur1name'] = $_POST['joueur1name'];
+            $_SESSION['joueur2name'] = $_POST['joueur2name'];
+            $msg = "Joueurs enregistrés";
+        } else {
+            $msg = "veuillez saisir les Joueurs";
+        }
+    } else {
+        $msg = "veuillez saisir les Joueurs";
+    }
+    ;
 }
 
 

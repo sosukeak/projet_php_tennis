@@ -12,13 +12,13 @@ include_once"getRacine.php";
 
 // Par défaut le fichier à charger est l'accueil, le controleur principal va donc charger le controleur de accueil
 
-if (isset($_GET['action']) && $_GET['action'] == 'stat') {
-    $fichier = "c_Stat.php";
-} else {
-    if (isset($_GET['action']) && $_GET['action'] == 'match') {
+$fichier = "c_Accueil.php";
+
+if (isset($_GET['action'])) {
+    if ($_GET['action'] == 'stat') {
+        $fichier = "c_Stat.php";
+    } elseif ($_GET['action'] == 'match') {
         $fichier = "c_Match.php";
-    } else {
-        $fichier = "c_Accueil.php";
     }
 }
 
