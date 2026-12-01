@@ -18,8 +18,8 @@ session_start();
 
 
 if (isset($_POST['Valider'])) {
-    $_SESSION['joueur1name'] = trim($_POST['joueur1name'] ?? '');
-    $_SESSION['joueur2name'] = trim($_POST['joueur2name'] ?? '');
+    $_SESSION['joueur1name'] = $_POST['joueur1name'];
+    $_SESSION['joueur2name'] = $_POST['joueur2name'];
     $msg = "Joueurs enregistrés";
 }
 
