@@ -14,14 +14,14 @@ if ( $_SERVER["SCRIPT_FILENAME"] == __FILE__ ){
 /*
  creation de bouton pour ajouter des points 
  */
-<<<<<<< HEAD
-session_start();
-=======
 
->>>>>>> 98b69ff (modif kalvin )
+session_start();
+
+
+
 
 $fin_du_jeu = False ;
-
+$gagnant = "" ;
 
 if (!isset($_SESSION['joueur1'])) {
     $_SESSION['joueur1'] = 0 ;
@@ -53,6 +53,8 @@ if (isset($_POST['retirer2'])) {
 if(isset($_POST['demarrer'])){
     $_SESSION['joueur1'] = 0 ;
     $_SESSION['joueur2'] = 0 ;
+    $_SESSION['jeu1'] = 0 ;
+    $_SESSION['jeu2'] = 0 ;
     
 }
 
@@ -60,20 +62,6 @@ if(isset($_POST['stat'])){
     header("Location: index.php?action=stat");
     exit();
 }
-
-
-/*
- * cree un truc pour convertir les points 
- */
-
-
-/*
-<<<<<<< HEAD
- * ont va essaye de cree un truc pour que qlq gagne un set ou jeu jsp le truc en 2 et c pas gagne lv 
-=======
- * systeme de point et conversion des points
->>>>>>> 98b69ff (modif kalvin )
- */
 
 if (!isset($_SESSION['jeu1'])) {
     $_SESSION['jeu1'] = 0 ;
@@ -101,26 +89,48 @@ if (
 }
 
 if (($_SESSION['joueur2'] === 4 && $_SESSION['joueur1'] === 4) )   {
-    $_SESSION['joueur1'] = 0;
-    $_SESSION['joueur2'] = 0;
+    $_SESSION['joueur1'] = 3;
+    $_SESSION['joueur2'] = 3;
 }
 
+if (!isset($_SESSION['set1'])) {
+    $_SESSION['set1'] = 0 ;
+}
+if (!isset($_SESSION['set2'])) {
+    $_SESSION['set2'] = 0 ;
+}
 
+if (($_SESSION['jeu1'] === 6 && $_SESSION['jeu2']<= 4) || ($_SESSION['jeu1']=== 7 && $_SESSION['jeu2'] <= 6)){
+    $_SESSION['jeu1'] = 0;
+    $_SESSION['jeu2'] = 0;
+    $_SESSION['set1']++;
+}
+
+if (($_SESSION['jeu2'] === 6 && $_SESSION['jeu1']<= 4) || ($_SESSION['jeu2']=== 7 && $_SESSION['jeu1'] <= 6)){
+    $_SESSION['jeu2'] = 0;
+    $_SESSION['jeu1'] = 0;
+    $_SESSION['set2']++;
+}
+
+if ($_SESSION['set1']===2) {
+    $fin_du_jeu = true ;
+    $gagnant = "JOUEUR 1 A GAGNE LE MATCH";
+}
+if ($_SESSION['set2']===2) {
+    $fin_du_jeu = true ;
+    $gagnant = "JOUEUR 2 A GAGNE LE MATCH";
+}
 
 $pointsMap = [0 => 0, 1 => 15, 2 => 30, 3 => 40, 4 => "40A"];
 
-$_SESSION['score1'] = $pointsMap[$_SESSION['joueur1']];
-$_SESSION['score2'] = $pointsMap[$_SESSION['joueur2']];
+$_SESSION['score1'] = $pointsMap[$_SESSION['joueur1']]?? 0;
+$_SESSION['score2'] = $pointsMap[$_SESSION['joueur2']]?? 0;
 
 
 include_once"$racine/vue/entete.html.php";
-<<<<<<< HEAD
 include_once"$racine/vue/vueMatch.php";
 include_once"$racine/vue/pied.html.php";
-=======
-include_once"$racine/vue/vueAccueil.php";
-include_once"$racine/vue/pied.html.php";
 
->>>>>>> 98b69ff (modif kalvin )
+
 ?>
 

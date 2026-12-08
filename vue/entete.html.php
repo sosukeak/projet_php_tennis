@@ -12,6 +12,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
         <title>tennis</title>
         <style type="text/css">
+            
             @import url("css/base.css");
             @import url("css/form.css");
             @import url("css/cgu.css");
@@ -23,7 +24,7 @@
     <nav>
 
         <ul id="menuGeneral">
-            <li><a href="./?action=accueil">Accueil</a></li> 
+            <li><a href="./?action=match">Accueil</a></li> 
             <li><a href="./?action=liste">Liste</a></li> 
             <li></li>
             <li id="logo"><a href="./?action=accueil"><img src="images/logoB2B.png" alt="logo" /></a></li>

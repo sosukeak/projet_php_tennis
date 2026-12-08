@@ -13,27 +13,17 @@ if ( $_SERVER["SCRIPT_FILENAME"] == __FILE__ ){
 
 echo "<h1>Enregistrement des joueurs</h1> ";
 ?>
-<<<<<<< HEAD
-<span id="alerte">
-    <?php if (isset($msg)){
-            echo $msg;
-    }?>
-</span>
-=======
-
 <?php 
-      
-        
+
+if($valide === True ){
+    echo '<div style="display: inline-block;border: 2px solid green; background-color: #e8f5e9; color: green; padding: 10px; border-radius: 5px;">' . htmlspecialchars($msg) . '</div>';
+
+}
+
 ?>
 
 
 
-<!-- faut faire les bouttons des deux joueurs -->
-<p>Score joueur1 : <?= $_SESSION['score1'] ?? 0 ?><br><?= $_SESSION['jeu1'] ?? 0 ?></p>
-<br><br><br>
-<p>Score joueur2 : <?= $_SESSION['score2'] ?? 0 ?><br><?= $_SESSION['jeu2'] ?? 0 ?></p>
-
->>>>>>> 98b69ff (modif kalvin )
 <form action="./?action=enregistrer" method="POST">
     </br></br>
     <label>joueur 1 :</label> <input type="text" name="joueur1name" id="joueur1name" value="" size="30"/></br></br>
@@ -43,16 +33,9 @@ echo "<h1>Enregistrement des joueurs</h1> ";
     <a href='./?action=match'>commencer le match</a>
     <br />
 </form>
-<div id="horloge"></div>
 
-<script>
-    function afficherheure() {
-        const mtn = new Date();
-        const formath = mtn.toLocaleTimeString('fr-FR', { hour:'2-digit',minute:'2-digit',second:'2-digit' });
-        document.getElementById('horloge').textContent = formath ;
-    }
-    
-    setInterval(afficherheure,50) ;
-    
-    
-</script>    
+
+
+
+
+ 

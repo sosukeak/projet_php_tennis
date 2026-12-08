@@ -20,9 +20,20 @@ if ( $_SERVER["SCRIPT_FILENAME"] == __FILE__ ){
 
 
 <!-- faut faire les bouttons des deux joueurs -->
-<p>Score <?= $_SESSION['joueur1name'] ?? 0 ?> : <?= $_SESSION['score1'] ?? 0 ?><br><?= $_SESSION['jeu1'] ?? 0 ?></p>
-<br><br><br>
-<p>Score <?= $_SESSION['joueur2name'] ?? 0 ?> : <?= $_SESSION['score2'] ?? 0 ?><br><?= $_SESSION['jeu2'] ?? 0 ?></p>
+<p>
+    Score <?= htmlspecialchars($_SESSION['joueur1name'] ?? 'Joueur 1') ?> : 
+    <?= htmlspecialchars(($_SESSION['score1'] ?? 0)) ?><br>
+    Jeux : <?= htmlspecialchars(($_SESSION['jeu1'] ?? 0)) ?><br>
+    set : <?= htmlspecialchars(($_SESSION['set1'] ?? 0)) ?>
+</p>
+
+<p>
+    Score <?= htmlspecialchars($_SESSION['joueur2name'] ?? 'Joueur 2') ?> : 
+    <?= htmlspecialchars(($_SESSION['score2'] ?? 0)) ?><br>
+    Jeux : <?= htmlspecialchars(($_SESSION['jeu2'] ?? 0)) ?><br>
+    set : <?= htmlspecialchars(($_SESSION['set2'] ?? 0)) ?>
+</p>
+
 
 <form action="./?action=match" method="POST">
         </br></br> 
